@@ -4,6 +4,6 @@ This is an Open source tool for basic planning using Sysml standards in code. Di
 
 This is just a tool for help planning for groups who want to have everything in a single git repository.
 
-- [Install](Install.md)
-- Use
-- Results
+- [Install](https://github.com/MeletChirino/CrysUML/wiki/Install)
+- [Use](https://github.com/MeletChirino/CrysUML/wiki/Use)
+- [Results](https://github.com/MeletChirino/CrysUML/wiki/Results)
