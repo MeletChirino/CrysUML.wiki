@@ -27,7 +27,7 @@ source venv/bin/activate
 For installing dependencies we have to install them using pip
 
 ```bash
-pip3 -r install crysuml/requirements.txt
+pip3 install -r crysuml/requirements.txt
 ```
 
 And thats it you can start to plan your next proyect 👌

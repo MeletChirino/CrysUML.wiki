@@ -305,6 +305,85 @@ set_parameters = Sequence(
  # Logical architecture
 
  The logical architecture is created automatically when you add a categorie to message sent in sequence diagrams.
+ 
+ # Physical Architecture
+
+ This one is called physical architecture because of hardware projects but actually here we are going to place all components and ports and their connections. This is gonna help us a lot for knowing how components are going to interact in every logic categorie.
+
+ Here we are going to create `components.py` and create all components with names, description and ports like this
+
+ ```python
+ pc_api = Component(
+        name = "PC_API",
+        description = "API pour etablir la communication entre le robot et l'interface graphique du PC",
+        categorie = "communication",
+        ports = (
+            'socket_tcp',
+            'lidar_data_send',
+            'params',
+            'robot_mecanics',
+            'recv_position_data',
+            'send_position_data',
+            )
+        )
+robot_api = Component(
+        name = 'robot_API',
+        verbose_name = "Robot API",
+        description = 'Partie de l\'API dedans le robot',
+        categorie = 'communication',
+        ports = (
+            'socket_tcp',
+            'bus_4355',
+            'recv_position_data',
+            'send_position_data',
+            )
+        )
+ ```
+
+ we can add as much components we want. And the end of the file you are going to make a list of connections.
+ ```python
+ connections_list = [
+        connect(# socket --> socket
+            port(pc_api,'socket_tcp'),
+            port(robot_api, 'socket_tcp'),
+            bidirectional = True,
+            ),
+        connect(# bus inside robot
+            port(robot_api,'bus_4355'),
+            port(robot, 'bus_4355'),
+            bidirectional = True,
+            ),
+        connect(
+            port(ros, 'send_lidar_data'),
+            port(Qt_frame, 'lidar_widget'),
+            ),
+        connect(# ros <-- qt frame
+            port(Qt_frame, 'lidar_widget'),
+            port(ros, 'recv_position_data'),
+            ),
+        connect(# api --> ros
+            port(pc_api, 'lidar_data_send'),
+            port(ros, 'recv_lidar_data'),
+            ),
+        connect(
+            port(Qt_frame, 'params_widget'),
+            port(pc_api, 'params'),
+            ),
+        connect(
+            port(pc_api,'robot_mecanics'),
+            port(Qt_frame, 'mecanics_widget'),
+            ),
+        connect(
+            port(ros,'send_position_data'),
+            port(pc_api, 'recv_position_data'),
+            ),
+        connect(
+            port(pc_api, 'send_position_data'),
+            port(robot_api, 'recv_position_data'),
+            )
+
+        ]
+```
 
  # Work done so far
 
